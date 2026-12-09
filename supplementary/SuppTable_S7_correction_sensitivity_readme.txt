@@ -2,8 +2,15 @@ Sensitivity of the boundary consensus to the SEA-AD specimen-metadata
 correction published 2026-06-25 on the Sage Bionetworks AD Knowledge Portal.
 
   Run:  python3 analysis_py/correction_sensitivity_20260625.py
-  Out:  output/tables/SuppTable_S7_correction_sensitivity.csv
-        output/tables/SuppTable_S7_correction_sensitivity_readme.txt
+  Out:  supplementary/SuppTable_S7_correction_sensitivity.csv
+        supplementary/SuppTable_S7_correction_sensitivity_readme.txt
+
+  Its four inputs are the earlier study's deposited bin matrices, which moved
+  to previous-study/data/ when the two studies were separated; the paths below
+  were not moved with them, so this script could not run as deposited even
+  though its output table is deposited beside it. The output directory is
+  likewise supplementary/, where S7 actually sits, not the earlier study's
+  output/tables/.
 
 WHY THIS IS PYTHON AND NOT R
 ----------------------------

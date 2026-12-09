@@ -5,8 +5,15 @@ Sensitivity of the boundary consensus to the SEA-AD specimen-metadata
 correction published 2026-06-25 on the Sage Bionetworks AD Knowledge Portal.
 
   Run:  python3 analysis_py/correction_sensitivity_20260625.py
-  Out:  output/tables/SuppTable_S7_correction_sensitivity.csv
-        output/tables/SuppTable_S7_correction_sensitivity_readme.txt
+  Out:  supplementary/SuppTable_S7_correction_sensitivity.csv
+        supplementary/SuppTable_S7_correction_sensitivity_readme.txt
+
+  Its four inputs are the earlier study's deposited bin matrices, which moved
+  to previous-study/data/ when the two studies were separated; the paths below
+  were not moved with them, so this script could not run as deposited even
+  though its output table is deposited beside it. The output directory is
+  likewise supplementary/, where S7 actually sits, not the earlier study's
+  output/tables/.
 
 WHY THIS IS PYTHON AND NOT R
 ----------------------------
@@ -96,10 +103,10 @@ from scipy.cluster.hierarchy import linkage, fcluster       # noqa: E402
 from scipy.spatial.distance import pdist                    # noqa: E402
 
 PANELS = [
-    ('44panel',             'data/SEAAD_44panel_bin_means.csv'),
-    ('paper1panel',         'data/SEAAD_paper1panel_bin_means.csv'),
-    ('celltype_Astrocyte',  'data/celltype_audit/binmeans_Astrocyte.csv'),
-    ('celltype_Microglia',  'data/celltype_audit/binmeans_Microglia.csv'),
+    ('44panel',             'previous-study/data/SEAAD_44panel_bin_means.csv'),
+    ('paper1panel',         'previous-study/data/SEAAD_paper1panel_bin_means.csv'),
+    ('celltype_Astrocyte',  'previous-study/data/celltype_audit/binmeans_Astrocyte.csv'),
+    ('celltype_Microglia',  'previous-study/data/celltype_audit/binmeans_Microglia.csv'),
 ]
 PRIMARY = 'Hier_k3_bp1'
 SEGCOMP = {'Segmented_PC1', 'Segmented_PC2', 'Segmented_PC3'}
@@ -211,7 +218,7 @@ for name, path in PANELS:
             verdict='conclusion unchanged' if worst <= 0.02 else 'REVIEW',
         ))
 
-OUT = os.path.join(REPO, 'output/tables')
+OUT = os.path.join(REPO, 'supplementary')
 os.makedirs(OUT, exist_ok=True)
 f = os.path.join(OUT, 'SuppTable_S7_correction_sensitivity.csv')
 with open(f, 'w', newline='') as fh:

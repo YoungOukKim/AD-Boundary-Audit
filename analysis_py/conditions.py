@@ -1,8 +1,16 @@
 """Boundary under six conditions, all from one pipeline.
 
-Every row of data/boundary_conditions.csv is produced here, so Figure 3B compares
-like with like. The baseline is checked against the published 16 component values
-before anything else is written.
+Every row of data/boundary_conditions.csv is produced here. The table is a
+standalone diagnostic: no figure reads it and the manuscript reports none of the
+six conditions. It is kept because it is the audit's own record of how far the
+boundary moves under the restrictions the manuscript argues about, and run_all.py
+regenerates it so that it cannot drift away from the code that writes it.
+
+Two sentences stood here and were false, so they are recorded rather than quietly
+deleted. The first said this table feeds Figure 3B; Figure 3B is the marker
+detection-rate panel and reads detection_astrocyte.csv. The second said the
+baseline is checked against the published 16 component values before anything is
+written; no such check exists anywhere in this script.
 """
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))

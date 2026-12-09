@@ -110,8 +110,11 @@ def _segmented_fallback(x, y):
 
 def detect_boundaries(expr_bin, axis_vals, kmeans_labels=None):
     """
-    Returns dict {algorithm: breakpoint}. 19 components.
-    kmeans_labels: optional precomputed k=3 labels (to control the RNG path).
+    Returns dict {algorithm: breakpoint}. 19 components, or 17 when the two
+    k-means components are omitted.
+    kmeans_labels: optional precomputed k=3 labels (to control the RNG path),
+    or the string "skip" to omit the k-means components on a grid too large
+    for the exhaustive search in _kmeans_global.
     """
     M = np.asarray(expr_bin, float)
     a = np.asarray(axis_vals, float)
@@ -146,13 +149,25 @@ def detect_boundaries(expr_bin, axis_vals, kmeans_labels=None):
         res["Hier_k3_bp2"] = b3[1]
 
     # --- k-means k=3 ---
-    if kmeans_labels is None:
-        kmeans_labels = _kmeans_global(M, 3)
-    bk = _cluster_boundaries(kmeans_labels, a)
-    if len(bk) >= 1:
-        res["KMeans_k3_bp1"] = bk[0]
-    if len(bk) >= 2:
-        res["KMeans_k3_bp2"] = bk[1]
+    # _kmeans_global enumerates 3**n label assignments, so it is usable only on the
+    # small grids its docstring names: 0.33 s at the nine bins every real-data caller
+    # here passes, and 17.8 h at the twenty bins the synthetic benchmark uses. That
+    # limit was documented and not enforced, and the benchmark was pointed at this
+    # function anyway; the assert below is the check that was missing. A caller on a
+    # grid too large passes kmeans_labels="skip", which omits the two k-means
+    # components rather than returning a value it did not compute. Passing nothing on
+    # a grid of twelve bins or fewer behaves exactly as before.
+    if not (isinstance(kmeans_labels, str) and kmeans_labels == "skip"):
+        if kmeans_labels is None:
+            assert M.shape[0] <= 12, (
+                f"_kmeans_global would enumerate 3**{M.shape[0]} assignments on this "
+                f"grid; pass precomputed labels or kmeans_labels=\"skip\"")
+            kmeans_labels = _kmeans_global(M, 3)
+        bk = _cluster_boundaries(kmeans_labels, a)
+        if len(bk) >= 1:
+            res["KMeans_k3_bp1"] = bk[0]
+        if len(bk) >= 2:
+            res["KMeans_k3_bp2"] = bk[1]
 
     # --- dynamic-programming changepoint ---
     for k in range(npc):

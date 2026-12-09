@@ -79,7 +79,10 @@ ax.text(5.6, 15.5, "chance (1 of 8 positions)", fontsize=6.1, color=MUTED, ha="c
 real = grid[grid.tag.str.startswith("real")].iloc[0]
 ax.scatter([2.0], [real.ward_first_mid * 100], s=46, marker="*",
            color=OI["vermillion"], zorder=6)
-ax.text(2.35, real.ward_first_mid * 100 - 1.5, "SEA-AD grid\n(100%)", fontsize=6.2,
+# 비율은 표에서 읽는다. 구성당 400 패널일 때 하나도 빗나가지 않아 100%로 적혀
+# 있었고, 40,000 패널에서는 스물아홉 개가 빗나간다.
+ax.text(2.35, real.ward_first_mid * 100 - 1.5,
+        f"SEA-AD grid\n({real.ward_first_mid * 100:.1f}%)", fontsize=6.2,
         color=OI["vermillion"], va="top", linespacing=1.2)
 ax.invert_xaxis()
 ax.set_xlabel("donors in the first bin (nine-bin grid, pure noise)")
@@ -115,5 +118,8 @@ fig.savefig(FIG + "Figure4.png")
 # 고정 메타데이터: 생성 시각이 박히면 같은 그림도 실행마다 다른 바이트가 되어
 # 재현성 대조가 깨진다.
 fig.savefig(FIG + "Figure4.pdf", metadata={"CreationDate": None})
-print(f"saved Figure4 | ward-null p={f(w,BP):.3f} pc1-null p={f(p,BP):.3f} | "
-      f"grid real {real.ward_first_mid*100:.0f}%")
+_pc1 = f(p, BP)
+print(f"saved Figure4 | ward-null p={f(w,BP):.3f} | "
+      # 패널 b 와 같은 규칙: 1,000 개 중 0 개는 0.000 이 아니라 < 0.001 이다.
+      f"pc1-null p={'<0.001' if _pc1 < 0.001 else format(_pc1, '.3f')} | "
+      f"grid real {real.ward_first_mid*100:.1f}%")

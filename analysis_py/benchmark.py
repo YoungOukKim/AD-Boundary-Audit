@@ -31,6 +31,7 @@ from scipy.cluster.hierarchy import linkage, fcluster
 
 E_ = INPUT
 K, NPERM, NREP = 44, 200, 16
+REGIMES = ["real", "global", "null", "ramp", "decoy", "donor"]
 TS = 0.30                      # planted step position
 TRUTH = 0.300                  # midpoint of the two bins the step separates
 DELTA, SEED = 0.6, 42
@@ -125,7 +126,8 @@ def build_null(BG, rng):
         Mc = M - M.mean(0)
         U, S, _ = np.linalg.svd(Mc, full_matrices=False)
         b = piecewise_fit(ax, (U * S)[:, 0]); pc1.append(b if b is not None else np.nan)
-        bd = {k: v for k, v in detect_boundaries(M, ax).items() if not k.startswith("Segmented")}
+        bd = {k: v for k, v in detect_boundaries(M, ax, kmeans_labels="skip").items()
+              if not k.startswith("Segmented")}
         prim = bd.get("Hier_k3_bp1", np.nan)
         v = np.array(list(bd.values()))
         sup.append(int(np.sum(np.abs(v - prim) <= TOL)) if prim == prim else 0)
@@ -133,7 +135,8 @@ def build_null(BG, rng):
 
 def audit(P, pc1null, Sstar):
     M, ax = binmeans(P)
-    bd = {k: v for k, v in detect_boundaries(M, ax).items() if not k.startswith("Segmented")}
+    bd = {k: v for k, v in detect_boundaries(M, ax, kmeans_labels="skip").items()
+          if not k.startswith("Segmented")}
     prim = bd.get("Hier_k3_bp1", np.nan)
     v = np.array(list(bd.values()))
     support = int(np.sum(np.abs(v - prim) <= TOL)) if prim == prim else 0
@@ -165,10 +168,13 @@ if __name__ == "__main__":
           f"{np.nanmean(np.abs(pc1null-TRUTH)<=TOL)*100:.1f}% | late(>0.5) "
           f"{np.nanmean(pc1null>0.5)*100:.0f}%")
     rows = []
-    for kind in ["real", "global", "null", "ramp", "decoy", "donor"]:
+    for kind in REGIMES:
         src = BGg if kind == "global" else BG
         for r in range(NREP):
-            P = mk(kind, src, np.random.default_rng(1000 + 97 * r + abs(hash(kind)) % 50))
+            # Python salts str hash() per process (PEP 456), so abs(hash(kind)) made
+            # this seed differ between runs and the benchmark irreproducible. The
+            # regime's fixed position in REGIMES is the stable substitute.
+            P = mk(kind, src, np.random.default_rng(1000 + 97 * r + REGIMES.index(kind)))
             a = audit(P, pc1null_g if kind == "global" else pc1null,
                       Sstar_g if kind == "global" else Sstar)
             a["regime"] = kind; a["rep"] = r
