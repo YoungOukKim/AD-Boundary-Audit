@@ -76,25 +76,32 @@ cases = [
     ("HMOX1\n(largest effect)", "G1 fail\n25 of 84 donors", "not observable",
      OI["vermillion"], "#fdeee8"),
 ]
+# The closing note below is three lines of 6.2 pt. On a 5.3 inch figure with the
+# axis at 0-100, one line is 6.2 * linespacing / 3.816 axis units, so the note
+# needs about 6.3 units of clear space. Anchoring it va="center" at y=2.0 gave
+# it 2.0 units below and let it grow up through the boxes, which started at 5.2,
+# and down past the bottom edge. The boxes now start at B0 and the note hangs
+# from just under them, so the clearance holds if the wording changes length.
+B0, BH = 7.4, 14.8
 bw, bx0, gap = 28.5, 5.5, 3.2
 for i, (who, where, verdict, col, fc) in enumerate(cases):
     x = bx0 + i * (bw + gap)
-    box(x, 5.2, bw, 15.3, "", fc=fc, ec=col, lw=1.0)
-    ax.text(x + bw / 2, 17.3, who, fontsize=7.4, ha="center", va="center", color=INK,
+    box(x, B0, bw, BH, "", fc=fc, ec=col, lw=1.0)
+    ax.text(x + bw / 2, B0 + 12.1, who, fontsize=7.4, ha="center", va="center", color=INK,
             fontweight="bold", linespacing=1.3, zorder=5)
-    ax.text(x + bw / 2, 12.2, where, fontsize=6.2, ha="center", va="center", color=INK2,
+    ax.text(x + bw / 2, B0 + 7.0, where, fontsize=6.2, ha="center", va="center", color=INK2,
             zorder=5, linespacing=1.35)
-    ax.add_patch(Rectangle((x + 3.0, 6.5), bw - 6, 3.6, facecolor=col, alpha=0.18,
+    ax.add_patch(Rectangle((x + 3.0, B0 + 1.3), bw - 6, 3.6, facecolor=col, alpha=0.18,
                            edgecolor="none", zorder=4))
-    ax.text(x + bw / 2, 8.3, verdict, fontsize=6.9, ha="center", va="center", color=col,
+    ax.text(x + bw / 2, B0 + 3.1, verdict, fontsize=6.9, ha="center", va="center", color=col,
             fontweight="bold", zorder=5, linespacing=1.2)
 
-ax.text(50, 2.0, "No claim examined here reaches “generalizable”, and only the atlas authors’ window "
+ax.text(50, B0 - 0.8, "No claim examined here reaches “generalizable”, and only the atlas authors’ window "
         "departs from the position the grid forces (Figure 5).\nThat the audit certifies planted "
         "boundaries in 16 of 16 synthetic panels (Figure 2) is what separates this result from a "
         "procedure that rejects\neverything. A null at G1 is not evidence of no change — only that "
         "the assay cannot see it.",
-        fontsize=6.2, ha="center", va="center", color=INK2, style="italic", linespacing=1.45)
+        fontsize=6.2, ha="center", va="top", color=INK2, style="italic", linespacing=1.30)
 
 fig.savefig(FIG + "Figure1.png")
 # 고정 메타데이터: 생성 시각이 박히면 같은 그림도 실행마다 다른 바이트가 되어
