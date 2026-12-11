@@ -1,7 +1,7 @@
 {
   "upload_type": "software",
   "title": "AD-Boundary-Audit: auditing molecular transition boundaries on binned disease axes",
-  "version": "v2.0.0",
+  "version": "v2.1.0",
   "language": "eng",
   "access_right": "open",
   "license": "MIT",

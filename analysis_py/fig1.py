@@ -104,7 +104,7 @@ ax.text(50, B0 - 0.8, "No claim examined here reaches “generalizable”, and o
         fontsize=6.2, ha="center", va="top", color=INK2, style="italic", linespacing=1.30)
 
 fig.savefig(FIG + "Figure1.png")
-# 고정 메타데이터: 생성 시각이 박히면 같은 그림도 실행마다 다른 바이트가 되어
-# 재현성 대조가 깨진다.
+# Fixed metadata: an embedded creation time would make the same figure differ
+# byte for byte between runs and break the reproducibility diff.
 fig.savefig(FIG + "Figure1.pdf", metadata={"CreationDate": None})
 print("saved Figure1")

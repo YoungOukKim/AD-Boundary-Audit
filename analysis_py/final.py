@@ -18,8 +18,7 @@ from scipy.cluster.hierarchy import linkage, fcluster
 D, E, A = DATA, INPUT, INPUT
 SEG = ("Segmented_PC1", "Segmented_PC2", "Segmented_PC3")
 TOL, NPERM, NIND, SEED = 0.05, 1000, 300, 42
-FLOOR, AMB_HI = 0.02, 0.176
-AMBIENT = ["P2RY12", "PLP1", "RBFOX3"]
+from constants import FLOOR, AMB_HI, AMBIENT
 
 # ---- observed: the authors' published matrix --------------------------------
 pub = pd.read_csv(INPUT + "SEAAD_44panel_bin_means.csv")

@@ -69,7 +69,7 @@ T = pd.read_excel(X, "Travaglini 2026")
 G = pd.read_excel(X, "Gabitto 2024")
 
 rows = []
-r = run(G["CPS"].to_numpy(float), "MTG — Gabitto 2024 (원고가 쓴 축)")
+r = run(G["CPS"].to_numpy(float), "MTG — Gabitto 2024 (the axis the manuscript used)")
 if r: rows.append(r)
 for col, nm in [("CPS_Global", "Global"), ("CPS_Local", "Local")]:
     for reg in ["MTG", "DFC", "V1C", "HIP", "STG", "MEC", "AnG", "ITG", "FI"]:
@@ -83,7 +83,7 @@ pd.set_option("display.width", 220)
 print(out.to_string(index=False))
 print()
 tr = out[out.grid.str.contains("Travaglini")]
-print(f"Travaglini 격자 {len(tr)}개 | Ward 첫 중점 적중률 "
-      f"min {tr.ward_first_mid.min():.3f} / 중앙값 {tr.ward_first_mid.median():.3f} / max {tr.ward_first_mid.max():.3f}")
-print(f"우연 기대치 범위 {tr.chance.min():.3f}–{tr.chance.max():.3f}")
-print(f"적중률 0.90 이상인 격자: {(tr.ward_first_mid>=0.90).sum()} / {len(tr)}")
+print(f"{len(tr)} Travaglini grids | Ward first-midpoint hit rate "
+      f"min {tr.ward_first_mid.min():.3f} / median {tr.ward_first_mid.median():.3f} / max {tr.ward_first_mid.max():.3f}")
+print(f"chance range {tr.chance.min():.3f}-{tr.chance.max():.3f}")
+print(f"grids at or above 0.90: {(tr.ward_first_mid>=0.90).sum()} / {len(tr)}")

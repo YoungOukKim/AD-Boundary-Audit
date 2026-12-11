@@ -48,8 +48,8 @@ y = np.arange(len(rows))[::-1]
 for i, (lab, v, c, note) in enumerate(rows):
     ax.barh(y[i], v, 0.52, color=c, zorder=3)
     inside = v > 0.45
-    # 0/1000 은 p = 0.000 이 아니라 p < 0.001 이다. p값 오용을 다루는 논문이므로
-    # 자기 그림에서 0.000 으로 적지 않는다.
+    # 0 of 1000 is p < 0.001, not p = 0.000. This is a paper about the misuse of
+    # p-values, so it does not print 0.000 in its own figure.
     ptxt = "p < 0.001" if v < 0.001 else f"p = {v:.3f}"
     ax.text(v - 0.02 if inside else v + 0.02, y[i], ptxt, va="center",
             ha="right" if inside else "left", fontsize=6.8,
@@ -79,8 +79,8 @@ ax.text(5.6, 15.5, "chance (1 of 8 positions)", fontsize=6.1, color=MUTED, ha="c
 real = grid[grid.tag.str.startswith("real")].iloc[0]
 ax.scatter([2.0], [real.ward_first_mid * 100], s=46, marker="*",
            color=OI["vermillion"], zorder=6)
-# 비율은 표에서 읽는다. 구성당 400 패널일 때 하나도 빗나가지 않아 100%로 적혀
-# 있었고, 40,000 패널에서는 스물아홉 개가 빗나간다.
+# The rate is read from the table. At 400 panels per configuration none missed,
+# so it was written as 100%; at 40,000 panels twenty-nine miss.
 ax.text(2.35, real.ward_first_mid * 100 - 1.5,
         f"SEA-AD grid\n({real.ward_first_mid * 100:.1f}%)", fontsize=6.2,
         color=OI["vermillion"], va="top", linespacing=1.2)
@@ -115,11 +115,11 @@ ax.text(0.5, -0.38,
 ax.set_title("agreement is redundancy, not support", fontsize=7.4, pad=5)
 
 fig.savefig(FIG + "Figure4.png")
-# 고정 메타데이터: 생성 시각이 박히면 같은 그림도 실행마다 다른 바이트가 되어
-# 재현성 대조가 깨진다.
+# Fixed metadata: an embedded creation time would make the same figure differ
+# byte for byte between runs and break the reproducibility diff.
 fig.savefig(FIG + "Figure4.pdf", metadata={"CreationDate": None})
 _pc1 = f(p, BP)
 print(f"saved Figure4 | ward-null p={f(w,BP):.3f} | "
-      # 패널 b 와 같은 규칙: 1,000 개 중 0 개는 0.000 이 아니라 < 0.001 이다.
+      # same rule as panel b: 0 of 1,000 is < 0.001, not 0.000.
       f"pc1-null p={'<0.001' if _pc1 < 0.001 else format(_pc1, '.3f')} | "
       f"grid real {real.ward_first_mid*100:.1f}%")

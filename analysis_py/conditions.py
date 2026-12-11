@@ -21,8 +21,7 @@ from engine import detect_boundaries
 D = DATA
 E = INPUT
 A = INPUT
-FLOOR, AMB_HI = 0.02, 0.176
-AMBIENT = ["P2RY12", "PLP1", "RBFOX3"]
+from constants import FLOOR, AMB_HI, AMBIENT
 DROP_DONOR = "H21.33.001"
 # the published grid is nine bins 0.1-0.2 ... 0.9-1.0; no donor has CPS < 0.1,
 # so the cut points are 0.2 .. 0.9 and the first bin is "below 0.2".

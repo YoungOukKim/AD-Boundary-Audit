@@ -15,7 +15,7 @@ res = pd.read_csv(D + "restriction.csv").iloc[0]
 L = pd.read_csv(D + "leave_one_donor.csv")
 B = pd.read_csv(D + "bootstrap.csv")
 BP, TOL = float(res.bp_all), 0.05
-FLOOR, AMB_LO, AMB_HI = 0.02, 0.134, 0.176
+from constants import FLOOR, AMB_LO, AMB_HI
 
 fig = plt.figure(figsize=(7.3, 5.3))
 gs = fig.add_gridspec(2, 3, hspace=0.62, wspace=0.46,
@@ -51,18 +51,18 @@ ax.barh(np.arange(len(d)), d.detection, 0.74,
 ax.axvspan(AMB_LO, AMB_HI, color=MUTED, alpha=0.25, zorder=1)
 ax.axvline(FLOOR, color=INK2, lw=0.9, ls=(0, (3, 2)), zorder=4)
 ax.set_xscale("log"); ax.set_xlim(2e-4, 1.3)
-ax.set_yticks([]); ax.set_ylim(-1, len(d) + 1.6)   # 맨 위에 라벨용 빈 줄 한 칸
+ax.set_yticks([]); ax.set_ylim(-1, len(d) + 1.6)   # one empty row at the top, kept for the label
 ax.set_xlabel("detection rate in astrocytes (log scale)")
 ax.text(FLOOR * 0.92, 1.0, "floor 0.02", fontsize=6.1, color=INK2, ha="right")
-# 라벨은 맨 위 막대 위에 비워 둔 줄에 둔다. 아래쪽은 범례가 차지하고,
-# 띠 안쪽은 막대가 지나가므로 둘 다 겹친다.
+# The label sits in the row left empty above the top bar. Below is taken by the
+# legend, and inside the band the bars run through, so either would collide.
 ax.text(np.sqrt(AMB_LO * AMB_HI), len(d) + 0.75, "ambient", fontsize=6.1,
         color=INK2, ha="center", va="center")
 n = det.v.value_counts()
 ax.legend(handles=[Patch(facecolor=COL[k], label=f"{k} ({n.get(k,0)})")
                    for k in ["below floor", "too few donors", "at or below ambient",
                              "observable"]],
-          # 막대를 덮지 않도록 우하단 빈 영역으로 옮긴다
+          # moved to the empty lower-right area so it does not cover the bars
           loc="lower right", bbox_to_anchor=(0.995, 0.035), fontsize=6.0,
           handlelength=1.1, framealpha=0.96, borderpad=0.35, labelspacing=0.28)
 ax.set_title(f"{int(res.n_panel - res.n_observable)} of {int(res.n_panel)} panel markers "
@@ -120,8 +120,8 @@ ax.text(0.97, 0.95, f"median {np.median(bv):.3f}\n95% CI {lo:.3f}–{hi:.3f}\n"
 ax.set_title("but the interval is wide", fontsize=7.2, pad=5)
 
 fig.savefig(FIG + "Figure3.png")
-# 고정 메타데이터: 생성 시각이 박히면 같은 그림도 실행마다 다른 바이트가 되어
-# 재현성 대조가 깨진다.
+# Fixed metadata: an embedded creation time would make the same figure differ
+# byte for byte between runs and break the reproducibility diff.
 fig.savefig(FIG + "Figure3.pdf", metadata={"CreationDate": None})
 print(f"saved Figure3 | {int((~inside).sum())}/{len(L)} donors | CI {lo:.3f}-{hi:.3f} | "
       f"{int(res.n_panel-res.n_observable)} of {int(res.n_panel)} unadjudicable")
