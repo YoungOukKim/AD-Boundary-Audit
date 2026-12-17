@@ -2,7 +2,8 @@
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB)
-![Status](https://img.shields.io/badge/status-manuscript%20in%20submission-orange)
+[![Preprint](https://img.shields.io/badge/bioRxiv-10.64898%2F2026.12.10.772996-green)](https://doi.org/10.64898/2026.12.10.772996)
+![Status](https://img.shields.io/badge/status-preprint%20posted-blue)
 
 Code, derived data and figures for a five-gate audit of molecular transition
 boundaries detected on binned disease-progression axes, benchmarked against
@@ -23,6 +24,15 @@ grid.
 
 The same audit run on neuropathological staging returns a different position, so
 it is not a procedure that rejects everything.
+
+## Preprint
+
+Posted on bioRxiv, 16 December 2026 —
+<https://doi.org/10.64898/2026.12.10.772996>
+
+The four-axis audit this study examines is a separate, earlier preprint,
+<https://doi.org/10.64898/2026.08.24.746808>, and is preserved in this
+repository under `previous-study/`.
 
 ## Authors
 
