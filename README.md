@@ -88,7 +88,7 @@ reader noticing it.
 | `benchmark.py` | `benchmark`, `benchmark_meta` |
 | `region_grid.py` | `region_grid_bias` |
 | `grid_bias.py` | `grid_bias` |
-| `correction_sensitivity_20260625.py` | `supplementary/SuppTable_S7_correction_sensitivity` (+ its readme) |
+| `correction_sensitivity_20260625.py` | `supplementary/SuppTable_S2_correction_sensitivity` (+ its readme) |
 
 `run_all.py --verify` derives this same mapping from the code with the AST and
 fails if it disagrees with what is on disk, because the constraint above was
@@ -191,11 +191,12 @@ MIT for code; shared derived data CC BY 4.0. See `LICENSE`.
 
 ## Supplementary tables
 
-`supplementary/` holds the tables this study cites. Their numbering, S3 and S7,
-is inherited from the earlier study's series and is kept here so the manuscript
-and the files agree; a standalone submission would renumber them.
+`supplementary/` holds the two tables this study cites, numbered in its own
+series as S1 and S2. They carried the numbers S3 and S7 in the earlier study,
+whose own files keep those names under `previous-study/`, because that study
+is deposited as it was.
 
-| File | Cited as |
-|---|---|
-| `SuppTable_S3_drivers.csv` | Supplementary Table S3 — nucleus-level z of the panel markers by bin |
-| `SuppTable_S7_correction_sensitivity.csv` | Supplementary Table S7 — sensitivity to the 2026-06-25 SEA-AD metadata correction |
+| File | Cited as | Origin |
+|---|---|---|
+| `SuppTable_S1_drivers.csv` | Supplementary Table S1 — nucleus-level z of the panel markers by bin | the earlier study's `output/tables/SuppTable_S3_drivers.csv` |
+| `SuppTable_S2_correction_sensitivity.csv` | Supplementary Table S2 — sensitivity to the 2026-06-25 SEA-AD metadata correction | written by `analysis_py/correction_sensitivity_20260625.py` |

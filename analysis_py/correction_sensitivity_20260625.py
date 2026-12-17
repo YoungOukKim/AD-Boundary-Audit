@@ -5,15 +5,18 @@ Sensitivity of the boundary consensus to the SEA-AD specimen-metadata
 correction published 2026-06-25 on the Sage Bionetworks AD Knowledge Portal.
 
   Run:  python3 analysis_py/correction_sensitivity_20260625.py
-  Out:  supplementary/SuppTable_S7_correction_sensitivity.csv
-        supplementary/SuppTable_S7_correction_sensitivity_readme.txt
+  Out:  supplementary/SuppTable_S2_correction_sensitivity.csv
+        supplementary/SuppTable_S2_correction_sensitivity_readme.txt
 
   Its four inputs are the earlier study's deposited bin matrices, which moved
   to previous-study/data/ when the two studies were separated; the paths below
-  were not moved with them, so this script could not run as deposited even
-  though its output table is deposited beside it. The output directory is
-  likewise supplementary/, where S7 actually sits, not the earlier study's
-  output/tables/.
+  point there, and run_all.py --verify regenerates this table from them. The
+  output goes to supplementary/, where this study's tables sit, not to the
+  earlier study's output/tables/.
+
+  The two tables this study cites are numbered S1 and S2. They were S3 and S7
+  in the earlier study's series; the files under previous-study/ keep those
+  names, because that study is deposited as it was.
 
 WHY THIS IS PYTHON AND NOT R
 ----------------------------
@@ -28,7 +31,7 @@ added and cross-checked once an R installation is available.
 
 SEGMENTED COMPONENTS ARE EXCLUDED, FOLLOWING THE MANUSCRIPT
 ----------------------------------------------------------
-The manuscript (STAR Methods, 'Boundary-detection engine') states: "Components
+The manuscript (Methods, 'Boundary-detection engine') states: "Components
 (9) depend on the segmented-regression implementation and are excluded from
 every analysis reported here; the remaining 16 reproduce the deposited values
 exactly." This script therefore reports 16-component consensus counts only.
@@ -41,18 +44,22 @@ Grid-point tests on each panel's own axis confirm which branch produced each
 committed table: SuppTable_S2_consensus.csv was generated WITH the package,
 multimethod_Astrocyte.csv and multimethod_Microglia.csv WITHOUT it.
 
-OUTSTANDING REPOSITORY ACTION (not a manuscript defect)
--------------------------------------------------------
-The deposited tables still carry 19 components and their region counts, while
-the manuscript reports 16. Reviewers who regenerate from this repository will
-find consensus counts that the manuscript does not state:
+WHY THE EARLIER STUDY'S TABLES STILL SHOW 19 COMPONENTS
+--------------------------------------------------------
+The tables under previous-study/ carry 19 components and their region counts,
+while this study reports 16. That is deliberate: the earlier study is
+deposited as it was, so that what this audit examines can be read unchanged.
+A reader regenerating from previous-study/ will therefore meet counts this
+manuscript does not state:
     SuppTable_S2_consensus.csv            19 components, Segmented included
     celltype_audit/generalization_summary 4/19 (astrocyte), 6/19 (microglia)
     celltype_audit/headtohead_summary     3/19 (astrocyte), on a different
                                           cell set: 70,009 astrocytes and
                                           40,000 microglia, against 67,419 in
                                           the deposited bin matrix
-These tables should be regenerated on 16 components before deposition.
+Those are the earlier study's numbers, and they stay as they are. This
+study's 16-component counts live in analysis_py/data/, written by the scripts
+run_all.py registers and checked by run_all.py --verify.
 
 WHAT THE CORRECTION ACTUALLY SAYS
 ---------------------------------
@@ -220,7 +227,7 @@ for name, path in PANELS:
 
 OUT = os.path.join(REPO, 'supplementary')
 os.makedirs(OUT, exist_ok=True)
-f = os.path.join(OUT, 'SuppTable_S7_correction_sensitivity.csv')
+f = os.path.join(OUT, 'SuppTable_S2_correction_sensitivity.csv')
 with open(f, 'w', newline='') as fh:
     wr = csv.DictWriter(fh, fieldnames=list(out[0].keys()))
     wr.writeheader(); wr.writerows(out)
@@ -231,6 +238,6 @@ for r in out:
           f"({r['shift']:+.6f})  worst-proxy |shift| {r['max_abs_shift_over_all_8_profile_proxies']:.6f}"
           f"  {r['verdict']}")
 
-readme = os.path.join(OUT, 'SuppTable_S7_correction_sensitivity_readme.txt')
+readme = os.path.join(OUT, 'SuppTable_S2_correction_sensitivity_readme.txt')
 open(readme, 'w').write(__doc__.strip() + '\n')
 print(f'wrote {readme}')

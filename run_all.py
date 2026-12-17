@@ -50,7 +50,7 @@ Table owners
     region_grid.py  region_grid_bias
     grid_bias.py    grid_bias
     correction_sensitivity_20260625.py
-                    supplementary/SuppTable_S7_correction_sensitivity (+readme)
+                    supplementary/SuppTable_S2_correction_sensitivity (+readme)
 
 This list is prose and prose goes stale, which is why --verify derives the same
 mapping from the code and does not read this docstring.
