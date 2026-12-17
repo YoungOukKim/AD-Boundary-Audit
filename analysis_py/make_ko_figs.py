@@ -148,19 +148,21 @@ REPL = {
  "neuropathological\\nstaging": "신경병리\\n병기",
  "Ward null\\n(random panels)": "Ward 귀무분포\\n(무작위 패널)",
  "panel": "패널",
- "{nin} of 16": "{nin}/16", "{nour} of 16": "{nour}/16",   # 「16개 중 n개」는 영문보다 길어 두 라벨이 겹친다
+ "{nin} of 16": "{nin}/16", "{nour} of 16": "{nour}/16",   # the Korean for "n of 16" is longer and the two labels then collide
  "breakpoint on the four\\nstaging axes (CPS)": "네 병기 축에서의\\n변화점 (CPS)",
  "staging escapes\\nthe forced position": "병기는 강제된\\n위치에서 벗어난다",
  "Thal (Aβ)": "Thal (Aβ)", "Braak (tau)": "Braak (타우)", "dementia": "치매",
  "CPS is not\\ntau-privileged": "CPS는 타우에\\n특권적이지 않다",
- "Spearman $\\\\rho$ with CPS": "CPS와의 Spearman \u03c1",   # 수식($..$)을 쓰면 matplotlib이 문자열 전체를 수식 글꼴로 그려 한글이 깨진다
+ "Spearman $\\\\rho$ with CPS": "CPS와의 Spearman \u03c1",   # math mode ($..$) would draw the whole string in the math font,
+                                                        # which has no Hangul
 },
 }
 
 if __name__ == "__main__":
     for name in ["fig1", "fig2", "fig3", "fig4", "fig5"]:
         src = (SRC / f"{name}.py").read_text()
-        # 임시 디렉터리에서 실행하므로 paths 모듈이 있는 원본 디렉터리를 먼저 올린다
+        # The rewritten source runs from a temporary directory, so the
+        # directory holding the paths module goes on sys.path first.
         src = src.replace('sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))',
                           f'sys.path.insert(0, {str(SRC)!r})')
         src = src.replace('from paths import DATA, INPUT, FIG',
