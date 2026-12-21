@@ -15,13 +15,13 @@ The study withdraws its own earlier specificity claim. A fixed 44-marker
 astrocyte panel in SEA-AD middle temporal gyrus returns a transition at CPS
 0.207. Audited here, that boundary survives dropping the 23 markers the assay
 cannot adjudicate, but one donor of 84 moves it past the donor gate, and 753 of
-1,000 expression-matched random panels land within 0.05 CPS of it. The published
-value below 0.001 arose because the observation was a clustering boundary while
-the null was accumulated from a principal-component breakpoint; scored like for
-like the value is 0.753. The cause is structural: reading a boundary at the
-first change of cluster label puts it on the first midpoint for two-thirds of
-random nine-bin labellings, and for 99.9% of pure-noise draws on this cohort's
-grid.
+1,000 expression-matched random panels land within 0.05 CPS of it. The value we
+previously reported, below 0.001, arose because the observation was a
+clustering boundary while the null was accumulated from a principal-component
+breakpoint; scored like for like the value is 0.753. The cause is structural:
+reading a boundary at the first change of cluster label puts it on the first
+midpoint for two-thirds of random nine-bin labellings, and for 99.9% of
+pure-noise draws on this cohort's grid.
 
 The same audit run on neuropathological staging returns a different position, so
 it is not a procedure that rejects everything.
