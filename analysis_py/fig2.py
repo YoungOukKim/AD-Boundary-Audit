@@ -34,7 +34,8 @@ new = [d[d.regime == k].certified.sum() for k in ORD]
 y = np.arange(len(ORD))[::-1]; h = 0.36
 ax.barh(y + h/2, old, h, color=MUTED, zorder=3, label="published gates (3)")
 ax.barh(y - h/2, new, h, color=OI["blue"], zorder=3, label="+ leave-one-donor-out")
-ax.barh(y[-1] + h/2, old[-1], h, color=OI["vermillion"], zorder=4)
+ax.barh(y[-1] + h/2, old[-1], h, color=OI["vermillion"], zorder=4,
+        label="published gates (3) — artefact certified")
 ax.set_yticks(y); ax.set_yticklabels([NAME[k] for k in ORD], fontsize=fs(6.8))
 ax.set_xlim(0, NREP + 3.4); ax.set_xlabel(f"panels certified (of {NREP})")
 xgrid(ax)
@@ -42,8 +43,8 @@ ax.text(old[-1] + 0.5, y[-1] + h/2, "16/16", fontsize=fs(6.6), va="center",
         color=OI["vermillion"], fontweight="bold")
 ax.text(0.4, y[-1] - h/2, "0/16", fontsize=fs(6.6), va="center", ha="left",
         color=OI["blue"], fontweight="bold")
-ax.legend(loc="upper center", bbox_to_anchor=(0.50, -0.26), fontsize=fs(6.4),
-          ncol=2, columnspacing=1.1)
+ax.legend(loc="upper center", bbox_to_anchor=(0.52, -0.24), fontsize=fs(5.9),
+          ncol=2, handlelength=1.3, labelspacing=0.30, columnspacing=1.0)
 ax.set_title("what the audit\ncertifies", fontsize=fs(7.3), pad=5)
 
 # ---- (b) which gate does the work -------------------------------------------

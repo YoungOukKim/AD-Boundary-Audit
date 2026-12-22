@@ -104,8 +104,8 @@ REPL = {
    "{len(L)}명 중 {int((~inside).sum())}명이 경계를 움직인다",
  "donor bootstrap (CPS)": "공여자 부트스트랩 (CPS)", "resamples": "재표본 수",
  "but the interval is wide": "다만 구간은 넓다",
- "median {np.median(bv):.3f}\\n95% CI {lo:.3f}–{hi:.3f}\\n":
-   "중앙값 {np.median(bv):.3f}\\n95% CI {lo:.3f}–{hi:.3f}\\n",
+ "median {np.median(bv):.3f}\\n95% percentile range\\n{lo:.3f}–{hi:.3f}\\n":
+   "중앙값 {np.median(bv):.3f}\\n95% 백분위 범위\\n{lo:.3f}–{hi:.3f}\\n",
  "{np.mean(np.abs(bv-BP)<=TOL)*100:.0f}% within 0.05":
    "{np.mean(np.abs(bv-BP)<=TOL)*100:.0f}%가 0.05 이내",
  "{int(res.n_panel - res.n_observable)} of {int(res.n_panel)} panel markers ":

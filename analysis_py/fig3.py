@@ -112,10 +112,10 @@ ax.hist(bv, bins=np.arange(0.15, 0.95, 0.03), color=OI["blue"], zorder=3)
 lo, hi = np.percentile(bv, [2.5, 97.5])
 ax.axvline(BP, color=OI["vermillion"], lw=1.2, zorder=5)
 ax.set_xlabel("donor bootstrap (CPS)"); ax.set_ylabel("resamples")
-ax.set_xlim(0.15, 0.80); ygrid(ax)
-ax.text(0.97, 0.95, f"median {np.median(bv):.3f}\n95% CI {lo:.3f}–{hi:.3f}\n"
+ax.set_xlim(0.15, 0.95); ygrid(ax)
+ax.text(0.97, 0.95, f"median {np.median(bv):.3f}\n95% percentile range\n{lo:.3f}–{hi:.3f}\n"
                     f"{np.mean(np.abs(bv-BP)<=TOL)*100:.0f}% within 0.05",
-        transform=ax.transAxes, fontsize=fs(6.0), ha="right", va="top",
+        transform=ax.transAxes, fontsize=fs(5.6), ha="right", va="top",
         color=INK2, linespacing=1.4)
 ax.set_title("but the interval is wide", fontsize=fs(7.2), pad=5)
 
@@ -123,5 +123,5 @@ save_png(fig, FIG + "Figure3.png")
 # Fixed metadata: an embedded creation time would make the same figure differ
 # byte for byte between runs and break the reproducibility diff.
 fig.savefig(FIG + "Figure3.pdf", metadata={"CreationDate": None})
-print(f"saved Figure3 | {int((~inside).sum())}/{len(L)} donors | CI {lo:.3f}-{hi:.3f} | "
+print(f"saved Figure3 | {int((~inside).sum())}/{len(L)} donors | pct range {lo:.3f}-{hi:.3f} | "
       f"{int(res.n_panel-res.n_observable)} of {int(res.n_panel)} unadjudicable")

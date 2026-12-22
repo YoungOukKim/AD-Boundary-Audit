@@ -79,13 +79,17 @@ ax.text(5.6, grid.random_label_baseline.iloc[0] * 100 - 6.5,
 ax.axhline(12.5, color=MUTED, lw=0.8, ls=(0, (1, 2)), zorder=2)
 ax.text(5.6, 15.5, "chance (1 of 8 positions)", fontsize=fs(6.1), color=MUTED, ha="center")
 real = grid[grid.tag.str.startswith("real")].iloc[0]
-ax.scatter([2.0], [real.ward_first_mid * 100], s=46, marker="*",
-           color=OI["vermillion"], zorder=6)
+# The real grid is parameterised by NUCLEI per bin (1,511 in the first bin
+# against 17,019 in the eighth), not by donors, so it has no position on this
+# axis. It is drawn as a reference level rather than as a point, which would
+# assert a first-bin donor count the cohort does not have (it has four).
 # The rate is read from the table. At 400 panels per configuration none missed,
 # so it was written as 100%; at 40,000 panels twenty-nine miss.
-ax.text(2.35, real.ward_first_mid * 100 - 7.0,
-        f"SEA-AD grid\n({real.ward_first_mid * 100:.1f}%)", fontsize=fs(6.2),
-        color=OI["vermillion"], va="top", ha="right", linespacing=1.2)
+ax.axhline(real.ward_first_mid * 100, color=OI["vermillion"], lw=1.0,
+           ls=(0, (5, 2)), zorder=5)
+ax.text(9.8, real.ward_first_mid * 100 - 6.5,
+        f"SEA-AD nuclei grid ({real.ward_first_mid * 100:.1f}%)",
+        fontsize=fs(6.2), color=OI["vermillion"], va="top", ha="left")
 ax.invert_xaxis()
 ax.set_xlabel("donors in the first bin\n(nine-bin grid, pure noise)")
 ax.set_ylabel("first cut lands at the\nfirst midpoint (%)", fontsize=fs(7))
