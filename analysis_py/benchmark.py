@@ -1,12 +1,16 @@
-"""Ground-truth benchmark, rebuilt on the real donor structure.
+"""Ground-truth benchmark on the published benchmark grid, with donors.
 
 The published benchmark planted boundaries directly in bin x marker matrices on a
 regular 20-bin grid. That grid cannot express a donor-level artefact, because it
-has no donors. Here the same regimes are planted in a DONOR x marker matrix using
-the cohort's real CPS values and real per-donor astrocyte counts, then collapsed
-to bins exactly as the analysis does. This keeps the real 3-19 donors-per-bin
-imbalance, and lets a fifth artefact class — a single aberrant donor — be planted
-and tested.
+has no donors. Here the same regimes are planted in a DONOR x marker matrix on
+that same 20-bin grid — six donors per bin, per-donor astrocyte yields resampled
+from the cohort — then collapsed to bins exactly as the analysis does. Keeping the
+published grid is what makes the comparison to the published gates a like
+comparison, and it lets a fifth artefact class — a single aberrant donor — be
+planted and tested without changing the grid under the gates being assessed.
+
+The grid is therefore balanced, where the cohort's own grid is not. The gates
+behave differently on the cohort's grid; that run is reported in the manuscript.
 
 Regimes (the published four plus one):
   real          co-regulated localized step at the planted boundary
@@ -18,7 +22,8 @@ Regimes (the published four plus one):
 
 Gates (the published three plus one):
   support       >= S*, the 95th percentile of random-panel support
-  specificity   p <= 0.05 against the random-panel null
+  specificity   <= 0.05 of random panels within 0.05 CPS of the observed value,
+                scored on the SAME component that supplied it (Ward)
   leave-one-marker-out   max shift <= 0.05 CPS
   leave-one-donor-out    max shift <= 0.05 CPS                <-- NEW
 """
@@ -119,7 +124,7 @@ def mk(kind, BG, rng):
     return P
 
 def build_null(BG, rng):
-    pc1, sup = [], []
+    pc1, sup, ward = [], [], []
     for _ in range(NPERM):
         cols = rng.choice(BG.shape[1], K, replace=False)
         M, ax = binmeans(BG[:, cols])
@@ -131,16 +136,20 @@ def build_null(BG, rng):
         prim = bd.get("Hier_k3_bp1", np.nan)
         v = np.array(list(bd.values()))
         sup.append(int(np.sum(np.abs(v - prim) <= TOL)) if prim == prim else 0)
-    return np.array(pc1, float), np.array(sup, float)
+        ward.append(prim)
+    return np.array(pc1, float), np.array(sup, float), np.array(ward, float)
 
-def audit(P, pc1null, Sstar):
+def audit(P, wardnull, Sstar):
     M, ax = binmeans(P)
     bd = {k: v for k, v in detect_boundaries(M, ax, kmeans_labels="skip").items()
           if not k.startswith("Segmented")}
     prim = bd.get("Hier_k3_bp1", np.nan)
     v = np.array(list(bd.values()))
     support = int(np.sum(np.abs(v - prim) <= TOL)) if prim == prim else 0
-    pspec = float(np.nanmean(np.abs(pc1null - prim) <= TOL)) if prim == prim else 1.0
+    # The observation is the Ward first boundary, so the null must be built from
+    # the Ward first boundary. Scoring it against the PC1 null is the defect this
+    # paper reports in the earlier analysis; it was present here until this commit.
+    pspec = float(np.nanmean(np.abs(wardnull - prim) <= TOL)) if prim == prim else 1.0
     lomo = max(abs(hier_bp1(*binmeans(P, drop_marker=j)) - prim)
                for j in range(P.shape[1]))
     keepm = np.ones(ND, bool); lodo = 0.0
@@ -157,9 +166,9 @@ if __name__ == "__main__":
     rng = np.random.default_rng(SEED)
     BG = gen_bg(1500, np.random.default_rng(SEED))
     BGg = gen_bg(1500, np.random.default_rng(SEED), global_step=True)
-    pc1null, supnull = build_null(BG, np.random.default_rng(7))
+    pc1null, supnull, wardnull = build_null(BG, np.random.default_rng(7))
     Sstar = float(np.nanpercentile(supnull, 95))
-    pc1null_g, supnull_g = build_null(BGg, np.random.default_rng(7))
+    pc1null_g, supnull_g, wardnull_g = build_null(BGg, np.random.default_rng(7))
     Sstar_g = float(np.nanpercentile(supnull_g, 95))
     print(f"  global background: S* = {Sstar_g:.1f} | null within 0.05 of truth "
           f"{np.nanmean(np.abs(pc1null_g-TRUTH)<=TOL)*100:.1f}%")
@@ -175,7 +184,7 @@ if __name__ == "__main__":
             # this seed differ between runs and the benchmark irreproducible. The
             # regime's fixed position in REGIMES is the stable substitute.
             P = mk(kind, src, np.random.default_rng(1000 + 97 * r + REGIMES.index(kind)))
-            a = audit(P, pc1null_g if kind == "global" else pc1null,
+            a = audit(P, wardnull_g if kind == "global" else wardnull,
                       Sstar_g if kind == "global" else Sstar)
             a["regime"] = kind; a["rep"] = r
             a["certified"] = bool(a["g_support"] and a["g_spec"] and a["g_lomo"] and a["g_lodo"])
