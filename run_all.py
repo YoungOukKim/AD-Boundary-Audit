@@ -66,7 +66,7 @@ DATA = HERE / "data"
 
 TABLES = ["detection.py", "final.py", "conditions.py", "staging.py",
           "benchmark.py", "region_grid.py", "grid_bias.py",
-          "correction_sensitivity_20260625.py"]
+          "correction_sensitivity_20260625.py", "benchmark_cohort_grid.py"]
 FIGURES = ["fig1.py", "fig2.py", "fig3.py", "fig4.py", "fig5.py"]
 
 # Written outside analysis_py/data, so the ownership stage cannot see them in
