@@ -26,7 +26,7 @@ ax = fig.add_subplot(gs[0, 0]); panel_label(ax, "a", dx=-0.21)
 bins = np.arange(0.10, 1.0, 0.035)
 w = nulls.ward_null.dropna().to_numpy(); p = nulls.pc1_null.dropna().to_numpy()
 ax.hist(p, bins=bins, color=MUTED, alpha=0.95, zorder=2,
-        label="PC1 breakpoint  (the null as published)")
+        label="PC1 breakpoint  (the null as reported)")
 ax.hist(w, bins=bins, color=OI["blue"], alpha=0.80, zorder=3,
         label="Ward boundary  (like for like)")
 ax.axvline(BP, color=OI["vermillion"], lw=1.4, zorder=5)
@@ -41,14 +41,15 @@ ax.set_title("the same boundary, two nulls", fontsize=fs(7.4), pad=5)
 # ---- (b) what each comparison returns ---------------------------------------
 ax = fig.add_subplot(gs[0, 1]); panel_label(ax, "b", dx=-0.24)
 f = lambda n, x: float(np.mean(np.abs(n - x) <= TOL))
-rows = [("Ward 0.207\nvs PC1 null", f(p, BP), OI["vermillion"], "as published"),
+rows = [("Ward 0.207\nvs PC1 null", f(p, BP), OI["vermillion"], "as reported"),
         ("Ward 0.207\nvs Ward null", f(w, BP), OI["blue"], "like for like"),
         ("PC1 0.543\nvs PC1 null", f(p, 0.542979), MUTED, "like for like")]
 y = np.arange(len(rows))[::-1]
 for i, (lab, v, c, note) in enumerate(rows):
     ax.barh(y[i], v, 0.52, color=c, zorder=3)
     inside = v > 0.45
-    # The first row is the value as published, which was reported as a p-value;
+    # The first row is the value as reported in the earlier preprint, which was
+    # given as a p-value;
     # the other two are this study's recurrence rates, which the Methods state
     # are not p-values. 0 of 1000 is p < 0.001, not p = 0.000 - this is a paper
     # about the misuse of p-values, so it does not print 0.000 in its own figure.

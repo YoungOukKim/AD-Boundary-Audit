@@ -73,7 +73,7 @@ ax.text(49, ys[-1] - 14.4, "the earliest failing gate sets the verdict; every ga
 
 # ---------------- the three cases --------------------------------------------
 ax.text(2, 30.6, "b", fontsize=fs(10), fontweight="bold", color=INK)
-ax.text(6.5, 30.6, "The three claims audited here, and the gate at which each stops",
+ax.text(6.5, 30.6, "Three of the claims audited here, and the gate at which each stops",
         fontsize=fs(8.2), color=INK, va="center")
 
 cases = [
