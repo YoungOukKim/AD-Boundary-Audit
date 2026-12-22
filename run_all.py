@@ -5,7 +5,6 @@
     python run_all.py --tables     tables only
     python run_all.py --figures    figures only, from the tables already in
                                    analysis_py/data
-    python run_all.py --korean     Korean-language figures as well
     python run_all.py --verify     the acceptance gate: prove that every
                                    deposited table and figure is the output of
                                    the deposited code (about an hour)
@@ -69,7 +68,6 @@ TABLES = ["detection.py", "final.py", "conditions.py", "staging.py",
           "benchmark.py", "region_grid.py", "grid_bias.py",
           "correction_sensitivity_20260625.py"]
 FIGURES = ["fig1.py", "fig2.py", "fig3.py", "fig4.py", "fig5.py"]
-KOREAN = ["make_ko_figs.py"]
 
 # Written outside analysis_py/data, so the ownership stage cannot see them in
 # the directory listing; the tables stage still regenerates and diffs them.
@@ -231,8 +229,6 @@ if __name__ == "__main__":
         scripts += TABLES
     if "--tables" not in args:
         scripts += FIGURES
-    if "--korean" in args:
-        scripts += KOREAN
     for s in scripts:
         run(s)
     print("\nall done")

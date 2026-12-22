@@ -80,7 +80,6 @@ Corresponding author: YoungOuk Kim — yo.kim@bioxp.biz
 python run_all.py              # every table, then every figure
 python run_all.py --tables     # tables only
 python run_all.py --figures    # figures only, from the tables already present
-python run_all.py --korean     # also the Korean-language figures
 python run_all.py --verify     # acceptance gate: prove every deposited table
                                # and figure is the output of the deposited
                                # code (about an hour)
@@ -133,7 +132,7 @@ AD-Boundary-Audit/
 │   ├── detection.py  final.py  conditions.py  staging.py
 │   ├── benchmark.py  region_grid.py  grid_bias.py
 │   ├── correction_sensitivity_20260625.py   writes supplementary/S7
-│   ├── fig1.py … fig5.py   figures; style.py, make_ko_figs.py
+│   ├── fig1.py … fig5.py   figures; style.py
 │   ├── inputs/             donor-level inputs (read, never written)
 │   ├── data/               tables the pipeline writes
 │   └── figures/            figures the pipeline writes
