@@ -8,26 +8,112 @@ correction published 2026-06-25 on the Sage Bionetworks AD Knowledge Portal.
   Out:  supplementary/SuppTable_S2_correction_sensitivity.csv
         supplementary/SuppTable_S2_correction_sensitivity_readme.txt
 
-  Its four inputs are the earlier study's deposited bin matrices, which moved
-  to previous-study/data/ when the two studies were separated; the paths below
-  point there, and run_all.py --verify regenerates this table from them. The
-  output goes to supplementary/, where this study's tables sit, not to the
-  earlier study's output/tables/.
+  Its four inputs are the previous study's deposited bin matrices, which sit
+  under previous-study/data/; the paths in the script point there, and
+  run_all.py --verify regenerates this table from them. The output goes to
+  supplementary/, where this study's tables sit, not to previous-study/.
 
   The two tables this study cites are numbered S1 and S2. They were S3 and S7
-  in the earlier study's series; the files under previous-study/ keep those
+  in the previous study's series; the files under previous-study/ keep those
   names, because that study is deposited as it was.
 
-WHY THIS IS PYTHON AND NOT R
-----------------------------
-The 19-component engine is re-implemented here and VERIFIED against the two
-reference outputs already committed to this repository:
-  * output/tables/celltype_audit/multimethod_Astrocyte.csv  -> 19/19 exact
-  * output/tables/celltype_audit/multimethod_Microglia.csv   -> 19/19 exact
-  * output/tables/SuppTable_S2_consensus.csv                 -> 16/19 exact
+COLUMN KEY
+----------
+One row per panel and weighting scenario; eight rows in all. CPS is the
+continuous pseudo-progression score. "Primary" is the Ward first boundary,
+Hier_k3_bp1, which is the statistic the audit scores.
+
+  panel
+      Which marker panel the row is computed on: 44panel, paper1panel,
+      celltype_Astrocyte or celltype_Microglia.
+
+  weight_scenario
+      How large the contaminating specimen's share of bin 1 is taken to be.
+      measured_astrocyte_share_415_of_1511 uses the measured share;
+      LP_provable_upper_bound uses the largest share the released counts
+      permit, so it is a worst case and not an estimate.
+
+  w_bin1_cell_share
+      That share as a fraction, the w used in every formula below.
+
+  published_primary_Ward
+      The primary Ward boundary on the matrix as deposited, in CPS.
+
+  corrected_primary_Ward
+      The primary Ward boundary after the specimen correction is applied:
+      bin 1's axis centre is moved to (centre - w*CPS_d)/(1-w) and bin 1's
+      profile is moved by w/(1-w)*(row1 - proxy), the proxy being the
+      contaminating donor's own CPS bin.
+
+  shift
+      corrected_primary_Ward minus published_primary_Ward, in CPS.
+
+  published_rounded, corrected_rounded
+      The same two boundaries rounded to two decimals, which is the
+      precision at which a boundary is reported.
+
+  consensus_published_16, consensus_corrected_16
+      How many of the sixteen non-segmented components land within 0.05 CPS
+      of that row's primary boundary, before and after the correction.
+      Text ratios of the form 4/16; spreadsheet software reads these as
+      dates, so import the file as text or read it with the deposited code.
+
+  bin1_centre_published, bin1_centre_corrected
+      Bin 1's axis centre in CPS, before and after the correction.
+
+  min_breaking_radius_r_star
+      The smallest Euclidean perturbation of bin 1's 44-marker row, searched
+      over the directions to every other bin row and 700 random directions,
+      that changes the primary Ward boundary at all. A fragility measure of
+      the published matrix; it does not depend on the correction.
+
+  r_star_pct_of_nearest_row_gap
+      r_star as a percentage of the distance from bin 1 to its nearest other
+      bin row, so that it can be read against the matrix's own scale.
+
+  required_donor_deviation_to_break
+      r_star*(1-w)/w: how far the contaminating specimen's own profile would
+      have to sit from bin 1's profile for its removal to move the boundary.
+
+  required_deviation_SD_per_marker
+      The same quantity divided by sqrt(44), i.e. per marker in SD units.
+
+  trajectory_span
+      The Euclidean distance from the first bin row to the last, the scale
+      against which required_donor_deviation_to_break should be read.
+
+  max_abs_shift_over_all_8_profile_proxies
+      The largest absolute shift in the primary boundary obtained when each
+      of the eight other bins in turn is used as the contaminant's profile
+      proxy. This is the worst case over every profile the specimen could
+      have had, so it bounds the shift without assuming which bin it
+      resembles.
+
+  verdict
+      "conclusion unchanged" when max_abs_shift_over_all_8_profile_proxies
+      is at most 0.02 CPS, "REVIEW" otherwise. The threshold is on that
+      worst-case column alone. A row can therefore read "conclusion
+      unchanged" while its rounded boundary and its consensus count both
+      move, because those are reported at the row's own single proxy and the
+      verdict is taken over all eight.
+
+ENGINE VERIFICATION
+-------------------
+The 19-component engine is re-implemented in Python here and verified against
+the reference outputs already committed to this repository:
+  * output/tables/celltype_audit/multimethod_Astrocyte.csv -> 19/19 exact
+  * output/tables/celltype_audit/multimethod_Microglia.csv -> 19/19 exact
+  * output/tables/SuppTable_S2_consensus.csv               -> 16/19 exact
 The three components that differ in the last comparison are Segmented_PC1..3
-and the cause is documented below (.HAVE_SEG). An R re-implementation should be
-added and cross-checked once an R installation is available.
+and the cause is documented below (.HAVE_SEG).
+
+The Python transcription has also been checked against the R engine directly.
+Sourcing previous-study/R/analysis/boundary_detection.R and calling
+detect_boundaries() on analysis_py/inputs/SEAAD_44panel_bin_means.csv
+reproduces analysis_py/data/observed_components.csv for all sixteen
+non-segmented components with a maximum absolute difference of 0.0: the two
+implementations agree to every digit carried. The segmented components are
+excluded from that comparison for the reason given below.
 
 SEGMENTED COMPONENTS ARE EXCLUDED, FOLLOWING THE MANUSCRIPT
 ----------------------------------------------------------
@@ -44,22 +130,15 @@ Grid-point tests on each panel's own axis confirm which branch produced each
 committed table: SuppTable_S2_consensus.csv was generated WITH the package,
 multimethod_Astrocyte.csv and multimethod_Microglia.csv WITHOUT it.
 
-WHY THE EARLIER STUDY'S TABLES STILL SHOW 19 COMPONENTS
---------------------------------------------------------
+WHY THE PREVIOUS STUDY'S TABLES CARRY 19 COMPONENTS
+---------------------------------------------------
 The tables under previous-study/ carry 19 components and their region counts,
-while this study reports 16. That is deliberate: the earlier study is
-deposited as it was, so that what this audit examines can be read unchanged.
-A reader regenerating from previous-study/ will therefore meet counts this
-manuscript does not state:
-    SuppTable_S2_consensus.csv            19 components, Segmented included
-    celltype_audit/generalization_summary 4/19 (astrocyte), 6/19 (microglia)
-    celltype_audit/headtohead_summary     3/19 (astrocyte), on a different
-                                          cell set: 70,009 astrocytes and
-                                          40,000 microglia, against 67,419 in
-                                          the deposited bin matrix
-Those are the earlier study's numbers, and they stay as they are. This
-study's 16-component counts live in analysis_py/data/, written by the scripts
-run_all.py registers and checked by run_all.py --verify.
+while this study reports 16. That is deliberate: the previous study is
+deposited exactly as it was, so that what this audit examines can be read
+unchanged. Regenerating from previous-study/ therefore reproduces that
+study's own tables and figures, which are that study's results and not this
+one's. This study's 16-component counts live in analysis_py/data/, written by
+the scripts run_all.py registers and checked by run_all.py --verify.
 
 WHAT THE CORRECTION ACTUALLY SAYS
 ---------------------------------
