@@ -181,6 +181,9 @@ if __name__ == "__main__":
             a["certified"] = bool(a["g_support"] and a["g_spec"] and a["g_lomo"] and a["g_lodo"])
             a["certified_old"] = bool(a["g_support"] and a["g_spec"] and a["g_lomo"])
             rows.append(a)
+            print(f"\r  {kind:<30s} {r + 1:2d}/{NREP}", end="",
+                  file=sys.stderr, flush=True)
+        print("", file=sys.stderr, flush=True)
         done = pd.DataFrame(rows); done = done[done.regime == kind]
         print(f"  {kind:7s} certified {done.certified.sum():2d}/{NREP}   "
               f"(published 3 gates: {done.certified_old.sum():2d}/{NREP})")

@@ -88,13 +88,22 @@ def wilson(hits, n, z=1.96):
     return ((c - h) / d, (c + h) / d)
 
 
+def _tick(tag, i, total, done=False, every=2000):
+    """Progress on stderr. This loop runs 40,000 times per configuration and
+    used to print nothing until it finished, which reads as a hang."""
+    if done:
+        print(f"\r  {tag:<30s} {total:,}/{total:,}", file=sys.stderr, flush=True)
+    elif i % every == 0:
+        print(f"\r  {tag:<30s} {i:,}/{total:,}", end="", file=sys.stderr, flush=True)
+
+
 def run(tag, sizes, rng):
     n = np.asarray(sizes, float)
     nbin = len(n)
     ax = (np.arange(nbin) + 0.5) / nbin
     firstmid = (ax[0] + ax[1]) / 2.0
     hw = hk = ncontig = nsingle = 0
-    for _ in range(B):
+    for i in range(B):
         M = rng.standard_normal((nbin, NG)) / np.sqrt(n)[:, None]
         cl = fcluster(linkage(M, method="ward"), 3, criterion="maxclust")
         hw += abs(first_change(cl, ax) - firstmid) < 1e-9
@@ -103,6 +112,8 @@ def run(tag, sizes, rng):
         # i.e. exactly two label changes. singleton: some cluster holds one bin.
         ncontig += int(np.sum(cl[1:] != cl[:-1]) == 2)
         nsingle += int(min(np.bincount(cl)[1:]) == 1)
+        _tick(tag, i + 1, B)
+    _tick(tag, B, B, done=True)
     return dict(tag=tag, nbin=nbin, first_bin_n=int(n[0]),
                 ward_first_mid=hw / B, km_first_mid=hk / B,
                 contiguous=ncontig / B, singleton=nsingle / B,
@@ -115,9 +126,11 @@ def baseline(rng):
     ax = (np.arange(9) + 0.5) / 9.0
     firstmid = (ax[0] + ax[1]) / 2.0
     hits = 0
-    for _ in range(NBASE):
+    for i in range(NBASE):
         lab = rng.integers(0, 3, 9)
         hits += abs(first_change(lab, ax) - firstmid) < 1e-9
+        _tick("random 3-labelling baseline", i + 1, NBASE)
+    _tick("random 3-labelling baseline", NBASE, NBASE, done=True)
     return hits / NBASE, hits
 
 

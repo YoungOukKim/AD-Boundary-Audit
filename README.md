@@ -32,6 +32,24 @@ The version the manuscript cites is **v2.2.0**, archived at Zenodo as
 [10.5281/zenodo.25342433](https://doi.org/10.5281/zenodo.25342433).
 `run_all.py --verify` passes all three stages on that release.
 
+### Running the acceptance check
+
+`run_all.py --verify` regenerates every table and every figure and then requires
+git to report no change, so it is a full rebuild rather than a spot check. On two
+cores it takes about an hour; the grid-bias step alone draws 40,000 nine-bin
+panels for each of twelve configurations and for the random-labelling baseline.
+
+Progress is written to stderr, one line per configuration. Send the run through
+`tee`, not `tail`:
+
+```bash
+python3 run_all.py --verify 2>&1 | tee verify.log
+```
+
+`tail` and `head` hold their input until the program exits, so a run piped into
+either shows nothing at all and reads as a hang while it is working normally. If
+in doubt, check the process: at ~100% CPU it is computing, not stuck.
+
 ## Preprint
 
 Posted on bioRxiv, 16 December 2026 —

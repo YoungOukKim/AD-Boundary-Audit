@@ -85,7 +85,9 @@ EXTERNAL_OUTPUTS = {"correction_sensitivity_20260625.py"}
 def run(script, fatal=True):
     t0 = time.time()
     print(f"\n=== {script} " + "=" * max(0, 60 - len(script)), flush=True)
-    r = subprocess.run([sys.executable, str(HERE / script)], cwd=HERE)
+    # -u: without it a child's stdout block-buffers whenever this run is piped
+    # or redirected, so a long step looks hung when it is only unflushed.
+    r = subprocess.run([sys.executable, "-u", str(HERE / script)], cwd=HERE)
     if r.returncode:
         msg = f"{script} failed with exit code {r.returncode}"
         if fatal:
