@@ -3,7 +3,7 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB)
 [![Preprint](https://img.shields.io/badge/bioRxiv-10.64898%2F2026.12.10.772996-green)](https://doi.org/10.64898/2026.12.10.772996)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25342433.svg)](https://doi.org/10.5281/zenodo.25342433)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25539490.svg)](https://doi.org/10.5281/zenodo.25539490)
 ![Status](https://img.shields.io/badge/status-preprint%20posted-blue)
 
 Code, derived data and figures for a five-gate audit of molecular transition
@@ -28,8 +28,11 @@ it is not a procedure that rejects everything.
 
 ## Archived release
 
-The version the manuscript cites is **v2.2.0**, archived at Zenodo as
-[10.5281/zenodo.25342433](https://doi.org/10.5281/zenodo.25342433).
+The version the manuscript cites is **v2.3.0**, archived at Zenodo as
+[10.5281/zenodo.25539490](https://doi.org/10.5281/zenodo.25539490). Earlier
+versions remain citable at their own DOIs; v2.2.0 is
+[10.5281/zenodo.25342433](https://doi.org/10.5281/zenodo.25342433) and carries
+the figure labels this version corrects.
 `run_all.py --verify` passes all three stages on that release.
 
 ### Running the acceptance check
